@@ -1,0 +1,50 @@
+Day 57:
+===========
+
+Multitasking / Multithreading in Python
+=============================================
+Multitasking allows a system to execute multiple tasks simultaneously, improving performance and resource utilization.
+In Python, multitasking is achieved using processes and threads.
+
+a) Process-Based Multitasking
+====================================
+Process-based multitasking runs multiple programs (processes) at the same time.
+Each process has its own memory space.
+
+Example:
+Running a browser, music player, and editor simultaneously.
+
+Python Example:
+
+import multiprocessing
+
+def task():
+    print("Process running")
+
+p = multiprocessing.Process(target=task)
+p.start()
+
+Key Points:
+Heavyweight
+No shared memory
+Used for CPU-intensive tasks
+
+
+b) Thread-Based Multitasking
+===================================
+Thread-based multitasking runs multiple threads within the same process.
+Threads share the same memory.
+
+Example:
+import threading
+
+def task():
+    print("Thread running")
+
+t = threading.Thread(target=task)
+t.start()
+
+Key Points:
+Lightweight
+Faster context switching
+Ideal for I/O-bound tasks
